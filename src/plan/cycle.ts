@@ -31,12 +31,12 @@ export const WEEK_KINDS: { value: WeekKind; label: string; short: string; hint: 
 export const kindDef = (k: WeekKind) => WEEK_KINDS.find((x) => x.value === k)!
 
 /** Literal classes so Tailwind keeps them. */
-export const KIND_STYLE: Record<WeekKind, { bg: string; soft: string; text: string }> = {
-  build: { bg: 'bg-phase-build', soft: 'bg-phase-build/15', text: 'text-phase-build' },
-  deload: { bg: 'bg-phase-deload', soft: 'bg-phase-deload/15', text: 'text-phase-deload' },
-  taper: { bg: 'bg-phase-taper', soft: 'bg-phase-taper/15', text: 'text-phase-taper' },
-  race: { bg: 'bg-phase-race', soft: 'bg-phase-race/15', text: 'text-phase-race' },
-  recovery: { bg: 'bg-phase-deload', soft: 'bg-phase-deload/15', text: 'text-phase-deload' },
+export const KIND_STYLE: Record<WeekKind, { bg: string; soft: string }> = {
+  build: { bg: 'bg-phase-build', soft: 'bg-phase-build/15' },
+  deload: { bg: 'bg-phase-deload', soft: 'bg-phase-deload/15' },
+  taper: { bg: 'bg-phase-taper', soft: 'bg-phase-taper/15' },
+  race: { bg: 'bg-phase-race', soft: 'bg-phase-race/15' },
+  recovery: { bg: 'bg-phase-recovery', soft: 'bg-phase-recovery/15' },
 }
 
 export function weekLabel(w: Pick<PlanWeek, 'kind' | 'buildNo'>) {

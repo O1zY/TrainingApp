@@ -23,7 +23,7 @@ function BlockWave({ weeks, selected, onPick }: { weeks: PlanWeek[]; selected: s
   const max = Math.max(...weeks.map((w) => w.volume))
   return (
     <div>
-      <div className="-mx-1 flex items-end gap-1 overflow-x-auto px-1 pb-1">
+      <div className="-mx-1 flex items-end gap-1 overflow-x-auto px-1 py-1">
         {weeks.map((w) => {
           const on = w.start === selected
           const current = today >= w.start && today < addDays(w.start, 7)
@@ -33,11 +33,12 @@ function BlockWave({ weeks, selected, onPick }: { weeks: PlanWeek[]; selected: s
               key={w.start}
               type="button"
               onClick={() => onPick(w.start)}
-              title={`${weekLabel(w)} · ${formatDate(w.start, { day: 'numeric', month: 'short' })}`}
-              className={`flex min-w-8 flex-1 flex-col items-center gap-1 rounded-lg px-0.5 pb-1 pt-1.5 transition ${on ? 'bg-surface-2 ring-1 ring-line' : 'hover:bg-surface-2'}`}
+              title={[weekLabel(w), formatDate(w.start, { day: 'numeric', month: 'short' }), ...w.races.map((r) => r.name)].join(' · ')}
+              className={`flex min-w-8 flex-1 flex-col items-center gap-1 rounded-lg px-0.5 pb-1 pt-1.5 transition ${on ? 'bg-surface-2 ring-2 ring-contrast' : 'hover:bg-surface-2'}`}
             >
-              <span className="flex h-14 w-full items-end justify-center">
-                <span className={`w-full max-w-7 rounded-md ${st.bg} ${on ? '' : 'opacity-70'}`} style={{ height: `${Math.max(14, (w.volume / max) * 100)}%` }} />
+              <Flag className={`size-3.5 fill-current text-phase-race ${w.races.length ? '' : 'invisible'}`} aria-label={w.races.length ? 'Race' : undefined} />
+              <span className="flex h-20 w-full items-end justify-center">
+                <span className={`w-full max-w-10 rounded-t-md rounded-b-sm ${st.bg}`} style={{ height: `${Math.max(14, (w.volume / max) * 100)}%` }} />
               </span>
               <span className={`text-[11px] font-semibold ${current ? 'text-accent-strong' : 'text-muted'}`}>{w.kind === 'build' ? `B${w.buildNo}` : kindDef(w.kind).short}</span>
             </button>
