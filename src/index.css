@@ -11,7 +11,8 @@
  *                  today in the week strip, headline numbers.
  *   Violet (loud) – the main colour. Primary actions, active nav, races.
  *                   Used sparingly so it always means "look here".
- * Sport, status and phase colours are muted so they don't compete.
+ * Sport and status colours are muted so they don't compete. Phase colours are
+ * brighter: they fill the block chart and small dots, and only race's violet is used for text.
  */
 :root {
   /* Oat */
@@ -51,11 +52,15 @@
   --miss-near: #e8837c;
   --miss-far: #8e1212;
 
-  /* Training cycle phases in the planner. Race is the one that shouts. */
-  --phase-build: #6f6a92;
-  --phase-deload: #9d99b5;
-  --phase-taper: #c27c0e;
+  /*
+   * Training cycle phases in the planner. Any two can sit side by side, so each set is
+   * checked as a whole for colour-blind separation: change one and re-check all five.
+   */
+  --phase-build: #2d92e7;
+  --phase-deload: #107a44;
+  --phase-taper: #ef9413;
   --phase-race: #7a3cf2;
+  --phase-recovery: #dc3b94;
 
   color-scheme: light;
 }
@@ -92,10 +97,11 @@
   --miss-near: #fecaca;
   --miss-far: #ef3333;
 
-  --phase-build: #a9a4c4;
-  --phase-deload: #6f6b87;
-  --phase-taper: #fbbf24;
+  --phase-build: #097fbc;
+  --phase-deload: #48b18b;
+  --phase-taper: #d38c01;
   --phase-race: #a47cff;
+  --phase-recovery: #dd2361;
 
   color-scheme: dark;
 }
@@ -131,6 +137,7 @@
   --color-phase-deload: var(--phase-deload);
   --color-phase-taper: var(--phase-taper);
   --color-phase-race: var(--phase-race);
+  --color-phase-recovery: var(--phase-recovery);
 
   --font-sans: "Figtree Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   /* Headings and headline numbers. A bit of character without shouting. */

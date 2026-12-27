@@ -14,7 +14,7 @@ import type { Commitment, Intensity, PlanEvent, PlanPrefs, PlannedSession } from
 
 const INTENSITY_STYLE: Record<Intensity, string> = {
   easy: 'bg-surface-2 text-muted',
-  moderate: 'bg-phase-taper/15 text-phase-taper',
+  moderate: 'bg-over/15 text-over',
   key: 'bg-phase-race/15 text-phase-race',
   race: 'bg-phase-race text-on-accent',
 }
@@ -25,7 +25,11 @@ export function IntensityPill({ value }: { value: Intensity }) {
 
 export function KindPill({ week }: { week: Pick<PlanWeek, 'kind' | 'buildNo'> }) {
   const st = KIND_STYLE[week.kind]
-  return <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${st.soft} ${st.text}`}>{weekLabel(week)}</span>
+  return (
+    <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${st.soft}`}>
+      <span className={`size-2 rounded-full ${st.bg}`} /> {weekLabel(week)}
+    </span>
+  )
 }
 
 const STRAIN_DOT: Record<Strain, string> = { low: 'bg-hit', medium: 'bg-over', high: 'bg-miss' }
